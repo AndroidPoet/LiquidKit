@@ -2,7 +2,11 @@ package io.github.androidpoet.liquidkit.build
 
 object LiquidKitConfiguration {
     const val artifactGroup = "io.github.androidpoet"
-    const val versionName = "0.1.0-SNAPSHOT"
+    const val versionName = "0.1.0"
+
+    // Maven Central artifact ids: io.github.androidpoet:liquidkit and :liquidkit-navigation3
+    const val coreArtifactId = "liquidkit"
+    const val navigation3ArtifactId = "liquidkit-navigation3"
 
     const val compileSdk = 36
     const val minSdk = 23
@@ -13,8 +17,8 @@ object LiquidKitConfiguration {
 
     const val libraryNamespace = "io.github.androidpoet.liquidkit"
     const val navigation3Namespace = "io.github.androidpoet.liquidkit.navigation3"
-    const val sampleNamespace = "com.kyant.backdrop.catalog"
-    const val sampleApplicationId = "com.kyant.backdrop.catalog"
+    const val sampleNamespace = "io.github.androidpoet.liquidkit.sample"
+    const val sampleApplicationId = "io.github.androidpoet.liquidkit.sample"
 
     const val libraryFrameworkName = "LiquidKit"
     const val sampleFrameworkName = "LiquidKitSample"

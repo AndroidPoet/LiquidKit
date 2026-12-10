@@ -24,11 +24,6 @@ mavenPublishing {
         name.set("LiquidKit Navigation 3")
         description.set("Optional Navigation 3 tab-stack helpers for LiquidKit.")
     }
-    if (project.findProperty("RELEASE_SIGNING_ENABLED")?.toString()?.toBoolean() == true &&
-        project.findProperty("signingInMemoryKey") != null
-    ) {
-        signAllPublications()
-    }
 }
 
 kotlin {

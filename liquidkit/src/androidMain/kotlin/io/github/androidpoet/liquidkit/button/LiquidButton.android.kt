@@ -38,6 +38,7 @@ internal actual fun PlatformLiquidButton(
         onClick = { if (enabled) onClick() },
         backdrop = backdrop,
         isInteractive = enabled,
+        enabled = enabled,
         surfaceColor = if (prominent) style.selectedContainerColor else androidx.compose.ui.graphics.Color.Unspecified,
         modifier = modifier.alpha(if (enabled) 1f else 0.42f),
     ) {

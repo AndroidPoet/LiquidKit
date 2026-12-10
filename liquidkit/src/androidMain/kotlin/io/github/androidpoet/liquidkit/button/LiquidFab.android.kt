@@ -39,6 +39,7 @@ internal actual fun PlatformLiquidFab(
         onClick = { if (enabled) onClick() },
         backdrop = backdrop,
         isInteractive = enabled,
+        enabled = enabled,
         surfaceColor = if (prominent) style.selectedContainerColor else Color.Unspecified,
         modifier = modifier.size(56.dp).alpha(if (enabled) 1f else 0.42f),
     ) {

@@ -71,7 +71,13 @@ internal actual fun PlatformLiquidSheet(
             modifier =
                 modifier
                     .fillMaxWidth()
-                    .widthIn(max = 640.dp),
+                    .widthIn(max = 640.dp)
+                    // Swallow taps on the sheet itself so they don't fall through to the scrim.
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = {},
+                    ),
             contentAlignment = Alignment.TopCenter,
         ) {
             // Native glass background behind the Compose content.
@@ -82,7 +88,7 @@ internal actual fun PlatformLiquidSheet(
                         layer.cornerRadius = style.cornerRadius.value.toDouble()
                     }
                 },
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.matchParentSize(),
                 update = { view ->
                     view.layer.cornerRadius = style.cornerRadius.value.toDouble()
                 },

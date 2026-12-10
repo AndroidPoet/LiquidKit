@@ -2,6 +2,7 @@ package io.github.androidpoet.liquidkit.navigation
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Stable
@@ -103,7 +104,9 @@ public fun <T : Any> LiquidTabScaffold(
     Box(modifier = modifier) {
         // Content records into the layer — must NOT read from it or a circular GraphicsLayer
         // reference forms (content-capture layer → toggle inside content → same layer → ∞).
-        Box(Modifier.matchParentSize().captureToLiquidLayerBackdrop(layerBackdrop)) {
+        // fillMaxSize, not matchParentSize: the content has to size the scaffold, or a scaffold in a
+        // wrap-content parent collapses to the navigation bar's height.
+        Box(Modifier.fillMaxSize().captureToLiquidLayerBackdrop(layerBackdrop)) {
             content(state.selectedKey)
         }
         // Nav bar is scoped to the layer so it can blur the content behind it.

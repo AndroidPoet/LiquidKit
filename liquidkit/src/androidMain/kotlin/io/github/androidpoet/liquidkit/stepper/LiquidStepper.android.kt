@@ -52,6 +52,7 @@ internal actual fun PlatformLiquidStepper(
             },
             backdrop = backdrop,
             isInteractive = canDecrement,
+            enabled = canDecrement,
             surfaceColor = style.containerColor,
             modifier = Modifier.alpha(if (canDecrement) 1f else 0.42f),
         ) {
@@ -66,6 +67,7 @@ internal actual fun PlatformLiquidStepper(
             },
             backdrop = backdrop,
             isInteractive = canIncrement,
+            enabled = canIncrement,
             surfaceColor = style.containerColor,
             modifier = Modifier.alpha(if (canIncrement) 1f else 0.42f),
         ) {

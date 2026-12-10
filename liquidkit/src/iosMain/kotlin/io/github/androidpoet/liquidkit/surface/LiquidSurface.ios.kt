@@ -4,7 +4,6 @@ package io.github.androidpoet.liquidkit.surface
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -55,7 +54,7 @@ internal actual fun PlatformLiquidSurface(
                     setUserInteractionEnabled(false)
                 }
             },
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.matchParentSize(),
             update = { view ->
                 view.effect = effect
                 view.layer.cornerRadius = cornerPx

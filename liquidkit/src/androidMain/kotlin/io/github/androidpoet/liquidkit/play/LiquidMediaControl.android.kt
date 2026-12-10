@@ -47,6 +47,7 @@ internal actual fun PlatformLiquidMediaControl(
             onClick = { if (enabled) onPlayPauseToggle(!isPlaying) },
             backdrop = backdrop,
             isInteractive = enabled,
+            enabled = enabled,
             surfaceColor = style.selectedContainerColor,
         ) {
             Box(
@@ -73,6 +74,7 @@ internal actual fun PlatformLiquidMediaControl(
             visibilityThreshold = (progressRange.endInclusive - progressRange.start) / 1_000f,
             backdrop = backdrop,
             modifier = Modifier.weight(1f),
+            enabled = enabled,
         )
     }
 }

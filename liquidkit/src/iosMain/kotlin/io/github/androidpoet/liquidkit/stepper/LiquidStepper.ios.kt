@@ -52,8 +52,7 @@ internal actual fun PlatformLiquidStepper(
     UIKitView(
         factory = {
             UIStepper().apply {
-                minimumValue = valueRange.start.toDouble()
-                maximumValue = valueRange.endInclusive.toDouble()
+                setRange(valueRange)
                 stepValue = step.toDouble()
                 this.value = value.toDouble()
                 this.enabled = enabled
@@ -68,8 +67,7 @@ internal actual fun PlatformLiquidStepper(
         },
         modifier = modifier.height(44.dp),
         update = { stepper ->
-            stepper.minimumValue = valueRange.start.toDouble()
-            stepper.maximumValue = valueRange.endInclusive.toDouble()
+            stepper.setRange(valueRange)
             stepper.stepValue = step.toDouble()
             if (stepper.value != value.toDouble()) {
                 stepper.value = value.toDouble()
@@ -85,4 +83,18 @@ internal actual fun PlatformLiquidStepper(
                 placedAsOverlay = true,
             ),
     )
+}
+
+// UIStepper throws NSInvalidArgumentException when minimumValue exceeds maximumValue, even for a
+// moment, so when the range moves up the maximum has to be raised before the minimum.
+private fun UIStepper.setRange(range: ClosedFloatingPointRange<Float>) {
+    val min = range.start.toDouble()
+    val max = range.endInclusive.toDouble()
+    if (min > maximumValue) {
+        maximumValue = max
+        minimumValue = min
+    } else {
+        minimumValue = min
+        maximumValue = max
+    }
 }

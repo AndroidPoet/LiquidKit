@@ -94,8 +94,9 @@ internal actual fun <T : Any> PlatformLiquidPicker(
                     .height(WheelHeight),
             state = listState,
             contentPadding = PaddingValues(vertical = RowHeight * 2),
+            userScrollEnabled = enabled,
         ) {
-            items(options, key = { it.key }) { option ->
+            items(options) { option ->
                 val isSelected = option.key == selectedKey
                 Box(
                     Modifier

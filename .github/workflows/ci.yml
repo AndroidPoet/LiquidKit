@@ -56,4 +56,4 @@ jobs:
         run: ./gradlew :sampleApp:compileKotlinIosSimulatorArm64 --stacktrace
 
       - name: Validate Maven publication
-        run: ./gradlew publishToMavenLocal --stacktrace
+        run: ./gradlew publishToMavenLocal -PRELEASE_SIGNING_ENABLED=false --stacktrace

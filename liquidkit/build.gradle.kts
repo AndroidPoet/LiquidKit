@@ -18,12 +18,8 @@ mavenPublishing {
         artifactId = LiquidKitConfiguration.coreArtifactId,
         version = LiquidKitConfiguration.versionName,
     )
-    // Sonatype host (CENTRAL_PORTAL) is configured via the SONATYPE_HOST gradle property.
-    if (project.findProperty("RELEASE_SIGNING_ENABLED")?.toString()?.toBoolean() == true &&
-        project.findProperty("signingInMemoryKey") != null
-    ) {
-        signAllPublications()
-    }
+    // Sonatype host (CENTRAL_PORTAL) and signing come from SONATYPE_HOST and
+    // RELEASE_SIGNING_ENABLED in gradle.properties; the plugin applies both itself.
 }
 
 kotlin {
